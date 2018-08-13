@@ -32,7 +32,7 @@ val bamPath = "/Users/marek/data/NA12878.chrom20.ILLUMINA.bwa.CEU.low_coverage.2
      s"""
         |CREATE TABLE ${dstTable}
         |USING org.biodatageeks.datasources.BAM.BAMDataSource
-        |OPTIONS(path "${dstPath}") AS SELECT * FROM ${tableNameBAM}
+        |OPTIONS(path "${dstPath}") AS SELECT * FROM ${tableNameBAM} limit 1000
         |
      """.stripMargin) }
 ```
