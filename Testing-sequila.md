@@ -11,14 +11,27 @@ import org.apache.spark.sql.SequilaSession
 import org.biodatageeks.utils.SequilaRegister
 val  ss = SequilaSession(spark)
 SequilaRegister.register(ss)
-val bamPath = "/Users/marek/git/forks/bdg-sequila/src/test/resources/NA12878.slice.bam"
+//val bamPath = "/Users/marek/git/forks/bdg-sequila/src/test/resources/NA12878.slice.bam"
+val bamPath = "/Users/marek/data/NA12878.chrom20.ILLUMINA.bwa.CEU.low_coverage.20121211.bam"
  val tableNameBAM = "reads"
+ val dstTable ="reads_dst"
+ val dstPath = " /Users/marek/data/ctas/*.bam"
    ss.sql(s"DROP TABLE IF EXISTS ${tableNameBAM}")
    ss.sql(
      s"""
         |CREATE TABLE ${tableNameBAM}
         |USING org.biodatageeks.datasources.BAM.BAMDataSource
         |OPTIONS(path "${bamPath}")
+        |
+     """.stripMargin)
+
+
+   ss.sql(s"DROP TABLE IF EXISTS ${dstTable}")
+   ss.sql(
+     s"""
+        |CREATE TABLE ${dstTable}
+        |USING org.biodatageeks.datasources.BAM.BAMDataSource
+        |OPTIONS(path "${dstPath}") AS SELECT * FROM ${tableNameBAM}
         |
      """.stripMargin)
 ```
